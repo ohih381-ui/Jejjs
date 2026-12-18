@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100+ Expressions & Idioms ที่เจอโคตรบ่อย</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Thai"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom 3D Card Flip & Glassmorphism Styles */
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f5f3ff 50%, #fdf2f8 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.75rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom subtle scrollbar for drawer */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7d2fe;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #818cf8;
+        }
+
+        /* Toast animation */
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translate(-50%, 16px); }
+            15% { opacity: 1; transform: translate(-50%, 0); }
+            85% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, -8px); }
+        }
+        .toast-anim {
+            animation: slideUpFade 2.2s ease forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col items-center px-3 py-5 sm:px-6 sm:py-8">
+
+    <!-- Main Container -->
+    <div class="w-full max-w-3xl flex flex-col gap-5">
+
+        <!-- Header -->
+        <header class="glass-panel rounded-3xl p-4 sm:p-5 shadow-lg shadow-indigo-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-bold text-sm shadow-md">
+                        EN
+                    </span>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-700 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        100+ Expressions &amp; Idioms
+                    </h1>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                    ที่เจอโคตรบ่อย • แฟลชการ์ดฝึกจำ &amp; ควิซโต้ตอบ
+                </p>
+            </div>
+
+            <!-- Study Mode Toggle & Search Button -->
+            <div class="flex items-center gap-2 self-start sm:self-center">
+                <div class="bg-slate-100/90 p-1 rounded-2xl flex items-center gap-1 border border-slate-200/70">
+                    <button id="mode-flashcard-btn" onclick="switchMode('flashcard')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-white text-indigo-600 shadow-sm">
+                        แฟลชการ์ด
+                    </button>
+                    <button id="mode-quiz-btn" onclick="switchMode('quiz')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800">
+                        โหมดควิซ
+                    </button>
+                </div>
+                <button onclick="openDrawer()" title="ค้นหา / ดูทั้งหมด" class="p-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 transition-colors border border-indigo-100 shadow-sm flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                    </svg>
+                    <span class="hidden sm:inline text-xs font-bold">รายการ</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Progress & Filter Bar -->
+        <section class="glass-panel rounded-3xl p-4 shadow-lg shadow-indigo-500/5 flex flex-col gap-3.5">
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5" id="category-tabs">
+                    <button onclick="setCategory('All')" data-cat="All" class="cat-tab px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm">
+                        ทั้งหมด (All)
+                    </button>
+                    <button onclick="setCategory('Expressions')" data-cat="Expressions" class="cat-tab px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-white/80 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-200/80">
+                        Expressions
+                    </button>
+                    <button onclick="setCategory('Idioms')" data-cat="Idioms" class="cat-tab px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-white/80 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-200/80">
+                        Idioms
+                    </button>
+                    <button onclick="setCategory('Practice')" data-cat="Practice" class="cat-tab px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-white/80 text-slate-600 hover:bg-rose-50 hover:text-rose-600 border border-slate-200/80">
+                        ยังไม่จำ (Need Practice)
+                    </button>
+                </div>
+
+                <!-- Utility Buttons -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="shuffleDeck()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 border border-slate-200/80 transition-colors flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                        </svg>
+                        สุ่มการ์ด
+                    </button>
+                    <button onclick="openResetModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200/80 transition-colors flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        รีเซ็ต
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                    <span class="text-slate-600">ความคืบหน้าการจำ: <span id="mastered-count" class="text-indigo-600 font-bold">0</span> / <span id="total-count">0</span> คำ</span>
+                    <span id="progress-percent" class="text-indigo-600 font-bold">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FLASHCARD MODE ================= -->
+        <main id="flashcard-section" class="flex flex-col gap-4">
+            <!-- Empty State (when Practice list is empty) -->
+            <div id="empty-state" class="hidden glass-panel rounded-3xl p-10 text-center flex-col items-center justify-center gap-3 shadow-xl shadow-indigo-500/5 min-h-[300px]">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">
+                    🎉
+                </div>
+                <h2 class="text-xl font-bold text-slate-800">เยี่ยมมาก! จำได้หมดแล้ว</h2>
+                <p class="text-sm text-slate-500">ไม่มีคำศัพท์ในหมวด "ยังไม่จำ" แล้วครับ</p>
+                <button onclick="setCategory('All')" class="mt-2 px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition-all">
+                    กลับไปดูทั้งหมด
+                </button>
+            </div>
+
+            <!-- 3D Card Area -->
+            <div id="card-container" class="w-full perspective-1000 h-[310px] sm:h-[340px] cursor-pointer select-none" onclick="flipCard()">
+                <div id="flip-card-inner" class="flip-card-inner">
+                    
+                    <!-- FRONT SIDE -->
+                    <div class="flip-card-front glass-panel shadow-xl shadow-indigo-500/10 p-6 sm:p-8 flex flex-col justify-between border border-white/80">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span id="card-front-pos" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-extrabold uppercase tracking-wider">adv</span>
+                                <span id="card-front-cat" class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold">Expressions</span>
+                            </div>
+                            <span id="card-index-label" class="text-xs font-bold text-slate-400">1 / 228</span>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center text-center my-auto px-2">
+                            <h2 id="card-front-text" class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight leading-snug">
+                                as a result
+                            </h2>
+                            <button onclick="event.stopPropagation(); speakCurrent()" class="mt-5 px-4 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-bold transition-all flex items-center gap-2 border border-indigo-100 shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                                </svg>
+                                ฟังเสียงอ่าน (EN)
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-medium">
+                            <span id="mastered-badge-front" class="hidden inline-flex items-center gap-1 text-emerald-600 font-bold">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                จำได้แล้ว
+                            </span>
+                            <span class="ml-auto flex items-center gap-1">แตะการ์ดหรือกด Space เพื่อพลิก</span>
+                        </div>
+                    </div>
+
+                    <!-- BACK SIDE -->
+                    <div class="flip-card-back bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 text-white shadow-xl shadow-indigo-600/25 p-6 sm:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span id="card-back-cat" class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm text-white text-xs font-bold">
+                                Expressions
+                            </span>
+                            <button onclick="event.stopPropagation(); speakCurrent()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition-colors" title="ฟังเสียงอ่าน">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center text-center my-auto px-2">
+                            <p id="card-back-en" class="text-sm sm:text-base font-medium text-indigo-100 mb-2 opacity-90">
+                                as a result (adv)
+                            </p>
+                            <h2 id="card-back-th" class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-snug drop-shadow-sm">
+                                ดังนั้น
+                            </h2>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-3">
+                            <button onclick="event.stopPropagation(); markStatus(false)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-rose-500/90 text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 backdrop-blur-sm border border-white/20">
+                                <span>🔄</span> ยังจำไม่ได้
+                            </button>
+                            <button onclick="event.stopPropagation(); markStatus(true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl bg-emerald-400 hover:bg-emerald-500 text-slate-900 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 shadow-md">
+                                <span>✅</span> จำได้แล้ว
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="flex items-center justify-between gap-3">
+                <button onclick="prevCard()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl glass-panel hover:bg-white text-slate-700 font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    ก่อนหน้า
+                </button>
+
+                <div class="hidden sm:flex items-center gap-2 text-xs text-slate-500 font-medium">
+                    <kbd class="px-2 py-1 rounded-lg bg-white/80 border border-slate-200 font-bold text-slate-600 shadow-sm">←</kbd>
+                    <kbd class="px-2 py-1 rounded-lg bg-white/80 border border-slate-200 font-bold text-slate-600 shadow-sm">→</kbd>
+                    <span>เลื่อน</span>
+                    <kbd class="px-2 py-1 rounded-lg bg-white/80 border border-slate-200 font-bold text-slate-600 shadow-sm ml-1">Space</kbd>
+                    <span>พลิก</span>
+                    <kbd class="px-2 py-1 rounded-lg bg-white/80 border border-slate-200 font-bold text-slate-600 shadow-sm ml-1">M</kbd>
+                    <span>จำได้</span>
+                </div>
+
+                <button onclick="nextCard()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/25 transition-all flex items-center justify-center gap-2 active:scale-95">
+                    ถัดไป
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </main>
+
+        <!-- ================= QUIZ MODE ================= -->
+        <section id="quiz-section" class="hidden flex-col gap-4">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-500/10 flex flex-col gap-5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-cat" class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold">Expressions</span>
+                        <span id="quiz-pos" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-extrabold uppercase">v</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-600 bg-white/80 px-3 py-1 rounded-xl border border-slate-200">
+                        คะแนน: <span id="quiz-score" class="text-emerald-600">0</span> / <span id="quiz-total">0</span>
+                    </div>
+                </div>
+
+                <div class="text-center py-3">
+                    <p class="text-xs text-slate-400 font-semibold mb-1">คำนี้แปลว่าอะไร?</p>
+                    <h2 id="quiz-question" class="text-2xl sm:text-4xl font-extrabold text-slate-800 tracking-tight">
+                        break the ice
+                    </h2>
+                    <button onclick="speakQuiz()" class="mt-3 px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-bold transition-all inline-flex items-center gap-1.5 border border-indigo-100">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/>
+                        </svg>
+                        ฟังเสียง
+                    </button>
+                </div>
+
+                <!-- Quiz Options -->
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <span id="quiz-feedback" class="text-sm font-bold"></span>
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition-all ml-auto">
+                        ข้อถัดไป →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ================= SEARCH / LIST DRAWER ================= -->
+    <div id="drawer-overlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeDrawer()"></div>
+    <aside id="list-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white/95 backdrop-blur-xl shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+            <div>
+                <h3 class="font-extrabold text-slate-800 text-base">ค้นหาคำศัพท์ทั้งหมด</h3>
+                <p id="drawer-subtitle" class="text-xs text-slate-500">ทั้งหมด 228 รายการ</p>
+            </div>
+            <button onclick="closeDrawer()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="p-4 border-b border-slate-100">
+            <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                </svg>
+                <input id="search-input" type="text" oninput="renderDrawerList()" placeholder="พิมพ์คำอังกฤษหรือคำแปลไทย..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-100 border border-transparent focus:bg-white focus:border-indigo-400 focus:outline-none text-sm transition-all">
+            </div>
+        </div>
+
+        <div id="drawer-list" class="flex-1 overflow-y-auto p-3 flex flex-col gap-1.5">
+            <!-- Populated via JS -->
+        </div>
+    </aside>
+
+    <!-- ================= RESET CONFIRMATION MODAL ================= -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl flex flex-col gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">
+                ⚠️
+            </div>
+            <div class="text-center">
+                <h3 class="text-lg font-extrabold text-slate-800">รีเซ็ตความคืบหน้า?</h3>
+                <p class="text-sm text-slate-500 mt-1">รายการคำที่จำได้แล้วทั้งหมดจะถูกล้างค่า เพื่อเริ่มฝึกใหม่ตั้งแต่ต้น</p>
+            </div>
+            <div class="flex items-center gap-2 mt-2">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+                    ยกเลิก
+                </button>
+                <button onclick="confirmReset()" class="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md transition-colors">
+                    รีเซ็ตเลย
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+    <script>
+        // ============================================================
+        // 1. EXTRACTED DATASET (Expressions & Idioms)
+        // ============================================================
+        const rawExpressions = [
+            ["as a result", "adv", "ดังนั้น"],
+            ["as a matter of fact", "adv", "จริง ๆ แล้วนะ"],
+            ["at stake", "adj", "มีผลได้ผลเสีย"],
+            ["by contrast", "adv", "ในทางตรงกันข้าม"],
+            ["by no means", "adv", "ไม่เลยสักนิด"],
+            ["carry out", "v", "ดำเนินการ"],
+            ["come into effect", "v", "เริ่มมีผลบังคับใช้"],
+            ["come up with", "v", "คิดออก"],
+            ["deal with", "v", "จัดการ / รับมือ"],
+            ["due to", "p", "เนื่องจาก"],
+            ["fall behind", "v", "ตามไม่ทัน"],
+            ["for the most part", "adv", "โดยรวมแล้ว"],
+            ["give rise to", "v", "ทำให้เกิด"],
+            ["go hand in hand", "v", "ไปด้วยกัน"],
+            ["in advance", "adv", "ล่วงหน้า"],
+            ["in line with", "p", "สอดคล้องกับ"],
+            ["in terms of", "p", "ในแง่ของ"],
+            ["in the long run", "adv", "ระยะยาว"],
+            ["lead to", "v", "นำไปสู่"],
+            ["make up for", "v", "ชดเชย"],
+            ["on behalf of", "p", "ในนามของ"],
+            ["on the other hand", "adv", "ในทางกลับกัน"],
+            ["play a role in", "v", "มีบทบาทต่อ"],
+            ["prior to", "p", "ก่อนหน้า"],
+            ["result in", "v", "ส่งผลให้"],
+            ["rule out", "v", "ตัดความเป็นไปได้ / ตัดข้อสงสัย"],
+            ["set out to", "v", "ตั้งใจจะทำ"],
+            ["take into account", "v", "คำนึงถึง"],
+            ["with regard to", "p", "เกี่ยวกับ"],
+            ["without a doubt", "adv", "ไม่ต้องสงสัยเลย"],
+            ["account for", "v", "อธิบาย / คิดเป็น"],
+            ["at odds with", "p", "ขัดแย้งกับ"],
+            ["bring about", "v", "ทำให้เกิด"],
+            ["by and large", "adv", "โดยทั่วไป"],
+            ["come to light", "v", "ถูกเปิดเผย"],
+            ["draw attention to", "v", "ดึงความสนใจไปที่"],
+            ["fall short of", "v", "ไม่ถึงตามที่หวัง"],
+            ["from time to time", "adv", "เป็นครั้งคราว"],
+            ["in favor of", "p", "สนับสนุน"],
+            ["in response to", "p", "เพื่อตอบสนองต่อ"],
+            ["lay the groundwork", "v", "ปูพื้นฐาน"],
+            ["no longer", "adv", "ไม่อีกต่อไป"],
+            ["on a regular basis", "adv", "เป็นประจำ"],
+            ["pose a threat to", "v", "เป็นภัยต่อ"],
+            ["put emphasis on", "v", "เน้นย้ำ"],
+            ["raise concerns", "v", "ทำให้เกิดความกังวล"],
+            ["serve as", "v", "ทำหน้าที่เป็น"],
+            ["stand in the way of", "v", "เป็นอุปสรรคต่อ"],
+            ["take place", "v", "เกิดขึ้น"],
+            ["to a certain extent", "adv", "ในระดับหนึ่ง"],
+            ["address an issue", "v", "แก้ปัญหา"],
+            ["at first glance", "adv", "แวบแรกที่เห็น"],
+            ["bear in mind", "v", "จำไว้เลยนะ"],
+            ["beyond doubt", "adv", "แน่นอนมาก"],
+            ["bring to an end", "v", "ยุติ"],
+            ["call for", "v", "เรียกร้อง / ต้องการ"],
+            ["come at a cost", "v", "มีราคาที่ต้องจ่าย"],
+            ["cut back on", "v", "ลดการใช้"],
+            ["date back to", "v", "ย้อนกลับไปถึง"],
+            ["draw a conclusion", "v", "สรุป"],
+            ["face challenge", "v", "เผชิญปัญหา"],
+            ["far-reaching effects", "n", "ผลกระทบวงกว้าง"],
+            ["fill the gap", "v", "อุดช่องว่าง"],
+            ["from scratch", "adv", "เริ่มจากศูนย์"],
+            ["gain access to", "v", "เข้าถึง"],
+            ["give priority to", "v", "ให้ความสำคัญกับ"],
+            ["in combination with", "p", "ร่วมกับ"],
+            ["in contrast to", "p", "ตรงข้ามกับ"],
+            ["in the wake of", "p", "ภายหลังจาก"],
+            ["keep pace with", "v", "ตามให้ทัน"],
+            ["leave room for", "v", "เปิดโอกาสให้"],
+            ["make reference to", "v", "อ้างถึง"],
+            ["meet the demand", "v", "ตอบสนองความต้องการ"],
+            ["on the grounds that", "conj", "เพราะ"],
+            ["out of proportion", "adj", "เกินเหตุ"],
+            ["play a key role", "v", "มีบทบาทสำคัญ"],
+            ["pose a challenge", "v", "เป็นความท้าทาย"],
+            ["put forward", "v", "เสนอ"],
+            ["reach a consensus", "v", "เห็นพ้องกัน"],
+            ["run counter to", "v", "ขัดกัน"],
+            ["set a precedent", "v", "สร้างบรรทัดฐาน"],
+            ["shed light on", "v", "ทำให้เข้าใจมากขึ้น"],
+            ["stand out", "v", "โดดเด่น"],
+            ["take priority over", "v", "สำคัญกว่า"],
+            ["to a large degree", "adv", "ในระดับมาก"],
+            ["under pressure", "adj", "อยู่ภายใต้ความกดดัน"],
+            ["up to date", "adj", "ทันสมัย"],
+            ["with the aim of", "p", "โดยมีเป้าหมายเพื่อ"],
+            ["work toward", "v", "มุ่งไปสู่"],
+            ["at the expense of", "p", "แลกมากับ"],
+            ["bring into question", "v", "ตั้งคำถาม"],
+            ["come into play", "v", "เริ่มมีบทบาท"],
+            ["cut down on", "v", "ลด"],
+            ["give an indication of", "v", "บ่งชี้ว่า"],
+            ["in essence", "adv", "โดยสรุป"],
+            ["in light of", "p", "เมื่อพิจารณาจาก"],
+            ["keep in mind", "v", "จำไว้"],
+            ["make a distinction", "v", "แยกความแตกต่าง"],
+            ["on the rise", "adj", "เพิ่มขึ้น"],
+            ["take effect", "v", "เริ่มเห็นผล"],
+            ["all things considered", "adv", "เมื่อพิจารณาทุกอย่างแล้ว"],
+            ["at best", "adv", "อย่างดีที่สุด"],
+            ["at worst", "adv", "แย่สุด"],
+            ["by virtue of", "v", "เนื่องจาก"],
+            ["come to a halt", "v", "หยุดชะงัก"],
+            ["come under scrutiny", "v", "ถูกตรวจสอบ"],
+            ["contribute to", "v", "มีส่วนทำให้"],
+            ["draw on", "v", "นำมาใช้"],
+            ["fall into place", "v", "เข้าที่เข้าทาง"],
+            ["get rid of", "v", "กำจัด"],
+            ["in the absence of", "p", "ในกรณีที่ไม่มี"],
+            ["in theory", "adv", "ในทางทฤษฎี"],
+            ["keep track of", "v", "ติดตาม"],
+            ["make an impact", "v", "สร้างผลกระทบ"],
+            ["on the basis of", "p", "บนพื้นฐานของ"],
+            ["over the course of", "p", "ตลอดช่วงเวลา"],
+            ["point out", "v", "ชี้ให้เห็น"],
+            ["raise awareness", "v", "สร้างความตระหนัก"]
+        ];
+
+        const rawIdioms = [
+            ["over the moon", "adj", "ดีใจมาก"],
+            ["on cloud nine", "adj", "ฟินเว่อร์"],
+            ["piece of cake", "adj", "ง่ายมาก"],
+            ["once in a blue moon", "adv", "นาน ๆ ที"],
+            ["break the ice", "v", "เริ่มคุยให้หายเกร็ง"],
+            ["spill the beans", "v", "พูดความลับหลุด"],
+            ["cost an arm and a leg", "v", "แพงฉิบหาย"],
+            ["under the weather", "adj", "ไม่ค่อยสบาย"],
+            ["hit the nail on the head", "v", "พูดตรงจุด"],
+            ["miss the point", "v", "จับประเด็นผิด"],
+            ["get cold feet", "v", "อยู่ดีๆก็กลัวขึ้นมา"],
+            ["bite the bullet", "v", "จำใจทำ"],
+            ["call it a day", "v", "พอแค่นี้"],
+            ["back to square one", "v", "กลับไปเริ่มใหม่"],
+            ["in hot water", "v", "มีปัญหา/ซวย"],
+            ["on thin ice", "adj", "สถานการณ์เสี่ยง"],
+            ["the last straw", "n", "เรื่องที่ทนไม่ไหวแล้ว"],
+            ["cut corners", "v", "ทำลวก ๆ"],
+            ["face the music", "v", "รับผลที่ทำไว้"],
+            ["hit the sack", "v", "ไปนอน"],
+            ["jump the gun", "v", "รีบเกินไป"],
+            ["let the cat out of the bag", "v", "เผลอเปิดเผยความลับ"],
+            ["add fuel to the fire", "v", "ยิ่งทำให้แย่"],
+            ["hit the roof", "v", "โกรธจัด"],
+            ["out of the blue", "adv", "จู่ ๆ ก็มา"],
+            ["see eye to eye", "v", "เห็นตรงกัน"],
+            ["take it with a grain of salt", "v", "อย่าเชื่อหมด"],
+            ["throw in the towel", "v", "ยอมแพ้"],
+            ["water under the bridge", "n", "เรื่องมันผ่านไปแล้ว"],
+            ["break even", "v", "ไม่กำไรไม่ขาดทุน"],
+            ["in the same boat", "adj", "เจอเหมือนกัน"],
+            ["lose your temper", "v", "โมโหแตก"],
+            ["make up your mind", "v", "ตัดสินใจ"],
+            ["ring a bell", "v", "คุ้น ๆ"],
+            ["sit on the fence", "v", "ไม่เลือกข้าง"],
+            ["speak your mind", "v", "พูดตรง ๆ"],
+            ["under pressure", "adj", "กดดันมาก"],
+            ["get the hang of it", "v", "เริ่มจับทางได้"],
+            ["go the extra mile", "v", "ทุ่มเกินหน้าที่"],
+            ["keep your cool", "v", "ใจเย็น"],
+            ["on the right track", "adj", "มาถูกทาง"],
+            ["play it safe", "v", "ไม่เสี่ยง"],
+            ["pull yourself together", "v", "ตั้งสติ"],
+            ["step up your game", "v", "ทำให้ดีกว่าเดิม"],
+            ["turn a blind eye to", "v", "แกล้งไม่เห็น"],
+            ["up in the air", "v", "ยังไม่ชัวร์"],
+            ["win hearts and minds", "v", "ได้ใจคน"],
+            ["a double-edged sword", "n", "เรื่องที่มีทั้งดีและร้าย"],
+            ["at a crossroads", "adj", "อยู่จุดต้องเลือก"],
+            ["behind closed doors", "adv", "ทำกันลับ ๆ"],
+            ["burn bridges", "v", "ตัดขาด"],
+            ["call the shots", "v", "เป็นคนคุมเกม"],
+            ["come clean", "v", "สารภาพ"],
+            ["cross the line", "v", "เกินขอบเขต"],
+            ["cut to the chase", "v", "เข้าเรื่องเลย"],
+            ["drop the ball", "v", "พลาด"],
+            ["get out of hand", "v", "ควบคุมไม่ได้"],
+            ["go against the grain", "v", "สวนกระแส"],
+            ["hit home", "v", "กระทบใจแรง"],
+            ["keep something at bay", "v", "กันไม่ให้ลุกลาม"],
+            ["make waves", "v", "สร้างความปั่นป่วน"],
+            ["move the goalposts", "v", "เปลี่ยนกติกากลางคัน"],
+            ["off the hook", "adj", "รอดตัว"],
+            ["out of the question", "adj", "เป็นไปไม่ได้"],
+            ["raise the bar", "v", "ตั้งมาตรฐานสูงขึ้น"],
+            ["run out of steam", "v", "หมดแรง"],
+            ["save face", "v", "รักษาหน้า"],
+            ["steal the show", "v", "เด่นแย่งซีน"],
+            ["stick to your guns", "v", "ยืนกราน"],
+            ["take a back seat", "v", "ถอยไปเป็นรอง"],
+            ["take the plunge", "v", "ตัดสินใจลุย"],
+            ["the bottom line", "n", "สรุป"],
+            ["think twice", "v", "คิดให้ดี"],
+            ["throw someone under the bus", "v", "ขายเพื่อน"],
+            ["turn the tables", "v", "พลิกเกม"],
+            ["walk on eggshells", "v", "ระวังทุกคำพูด"],
+            ["wipe the slate clean", "v", "เริ่มใหม่หมด"],
+            ["work against the clock", "v", "แข่งกับเวลา"],
+            ["at face value", "adv", "เชื่อผิวเผิน"],
+            ["bend the rules", "v", "แหกกฎนิดหน่อย"],
+            ["draw the line", "v", "ตั้งขอบเขต"],
+            ["get wind of", "v", "ได้ข่าว"],
+            ["keep someone in the dark", "v", "ไม่บอกความจริง"],
+            ["lose sight of", "v", "หลงลืมเป้าหมาย"],
+            ["make ends meet", "v", "หาเงินพอใช้"],
+            ["on the brink of", "p", "ใกล้จะเกิด"],
+            ["out of proportion", "adv", "เกินเหตุ"],
+            ["read between the lines", "v", "ตีความนัย"],
+            ["rock the boat", "v", "ทำให้วุ่น"],
+            ["run its course", "v", "จบไปเอง"],
+            ["speak volumes", "v", "สื่อความหมายชัด"],
+            ["take a toll on", "v", "ส่งผลเสีย"],
+            ["toe the line", "v", "ทำตามกฎ"],
+            ["weather the storm", "v", "ฝ่าปัญหาไปให้ได้"],
+            ["all talk, no action", "n", "ดีแต่ปาก"],
+            ["at the mercy of", "v", "ควบคุมอะไรไม่ได้"],
+            ["back against the wall", "adj", "จนมุม"],
+            ["bite off more than you can chew", "v", "ทำเกินกว่ากำลัง"],
+            ["come full circle", "v", "วนกลับมาจุดเดิม"],
+            ["come rain or shine", "adv", "ไม่ว่าอะไรจะเกิด"],
+            ["a fine line", "n", "เส้นบางมากแยกยาก"],
+            ["fall flat", "v", "ไม่เวิร์ก/ไม่ปัง"],
+            ["fit the bill", "v", "ตรงโจทย์พอดี"],
+            ["from the ground up", "adv", "เริ่มจากศูนย์"],
+            ["get the short end of the stick", "v", "โดนเอาเปรียบ"],
+            ["go down in flames", "v", "ล้มเหลวไม่สวย"],
+            ["have second thoughts", "v", "เริ่มลังเล"],
+            ["in the blink of an eye", "adv", "ในพริบตา"],
+            ["jump on the bandwagon", "v", "แห่ตามกระแส"],
+            ["keep your head above water", "v", "เอาตัวรอดให้ได้"]
+        ];
+
+        const allData = [
+            ...rawExpressions.map((item, i) => ({ id: `exp_${i}`, en: item[0], pos: item[1], th: item[2], category: "Expressions" })),
+            ...rawIdioms.map((item, i) => ({ id: `idm_${i}`, en: item[0], pos: item[1], th: item[2], category: "Idioms" }))
+        ];
+
+        // ============================================================
+        // 2. STATE MANAGEMENT
+        // ============================================================
+        const STORAGE_KEY = "flashcard_mastered_v1";
+        let masteredSet = new Set();
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) masteredSet = new Set(JSON.parse(saved));
+        } catch (e) {
+            console.warn("Could not read localStorage", e);
+        }
+
+        let currentCategory = "All";
+        let currentMode = "flashcard";
+        let deck = [...allData];
+        let currentIndex = 0;
+        let isFlipped = false;
+
+        // Quiz state
+        let quizCurrentCard = null;
+        let quizScore = 0;
+        let quizTotal = 0;
+        let quizAnswered = false;
+
+        // ============================================================
+        // 3. HELPER FUNCTIONS & TOAST
+        // ============================================================
+        function saveMastered() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+            } catch (e) {
+                console.warn("Could not save to localStorage", e);
+            }
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            el.className = "toast-anim px-4 py-2 rounded-2xl bg-slate-900/90 text-white text-xs font-bold shadow-lg whitespace-nowrap";
+            el.textContent = msg;
+            container.innerHTML = "";
+            container.appendChild(el);
+        }
+
+        function speakText(text) {
+            if (!("speechSynthesis" in window)) {
+                showToast("เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "en-US";
+            utter.rate = 0.92;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function speakCurrent() {
+            if (!deck.length) return;
+            speakText(deck[currentIndex].en);
+        }
+
+        function speakQuiz() {
+            if (!quizCurrentCard) return;
+            speakText(quizCurrentCard.en);
+        }
+
+        // ============================================================
+        // 4. PROGRESS & FILTERING
+        // ============================================================
+        function updateProgress() {
+            const total = allData.length;
+            const mastered = masteredSet.size;
+            const pct = total ? Math.round((mastered / total) * 100) : 0;
+            document.getElementById("mastered-count").textContent = mastered;
+            document.getElementById("total-count").textContent = total;
+            document.getElementById("progress-percent").textContent = `${pct}%`;
+            document.getElementById("progress-bar").style.width = `${pct}%`;
+        }
+
+        function buildDeck() {
+            if (currentCategory === "All") {
+                deck = [...allData];
+            } else if (currentCategory === "Expressions") {
+                deck = allData.filter(d => d.category === "Expressions");
+            } else if (currentCategory === "Idioms") {
+                deck = allData.filter(d => d.category === "Idioms");
+            } else if (currentCategory === "Practice") {
+                deck = allData.filter(d => !masteredSet.has(d.id));
+            }
+            currentIndex = 0;
+            renderCard();
+            if (currentMode === "quiz") nextQuizQuestion();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll(".cat-tab").forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-tab px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm";
+                } else {
+                    btn.className = "cat-tab px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-white/80 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-200/80";
+                }
+            });
+            buildDeck();
+        }
+
+        function shuffleDeck() {
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            currentIndex = 0;
+            renderCard();
+            showToast("สลับลำดับการ์ดเรียบร้อย 🔀");
+        }
+
+        // ============================================================
+        // 5. FLASHCARD RENDER & ACTIONS
+        // ============================================================
+        function renderCard() {
+            const cardContainer = document.getElementById("card-container");
+            const emptyState = document.getElementById("empty-state");
+            const inner = document.getElementById("flip-card-inner");
+
+            isFlipped = false;
+            inner.classList.remove("is-flipped");
+
+            if (!deck.length) {
+                cardContainer.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                emptyState.classList.add("flex");
+                return;
+            }
+
+            cardContainer.classList.remove("hidden");
+            emptyState.classList.add("hidden");
+            emptyState.classList.remove("flex");
+
+            const item = deck[currentIndex];
+            document.getElementById("card-front-pos").textContent = item.pos;
+            document.getElementById("card-front-cat").textContent = item.category;
+            document.getElementById("card-front-cat").className = item.category === "Expressions"
+                ? "px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 text-xs font-bold"
+                : "px-2.5 py-1 rounded-lg bg-pink-100 text-pink-700 text-xs font-bold";
+
+            document.getElementById("card-index-label").textContent = `${currentIndex + 1} / ${deck.length}`;
+            document.getElementById("card-front-text").textContent = item.en;
+
+            document.getElementById("card-back-cat").textContent = item.category;
+            document.getElementById("card-back-en").textContent = `${item.en} (${item.pos})`;
+            document.getElementById("card-back-th").textContent = item.th;
+
+            const badge = document.getElementById("mastered-badge-front");
+            if (masteredSet.has(item.id)) {
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+        }
+
+        function flipCard() {
+            if (!deck.length) return;
+            isFlipped = !isFlipped;
+            document.getElementById("flip-card-inner").classList.toggle("is-flipped", isFlipped);
+        }
+
+        function nextCard() {
+            if (!deck.length) return;
+            currentIndex = (currentIndex + 1) % deck.length;
+            renderCard();
+        }
+
+        function prevCard() {
+            if (!deck.length) return;
+            currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+            renderCard();
+        }
+
+        function markStatus(isMastered) {
+            if (!deck.length) return;
+            const item = deck[currentIndex];
+            if (isMastered) {
+                masteredSet.add(item.id);
+                showToast(`จำ "${item.en}" ได้แล้ว ✅`);
+            } else {
+                masteredSet.delete(item.id);
+                showToast(`เพิ่ม "${item.en}" ไว้ฝึกต่อ 🔄`);
+            }
+            saveMastered();
+            updateProgress();
+
+            if (currentCategory === "Practice" && isMastered) {
+                deck.splice(currentIndex, 1);
+                if (currentIndex >= deck.length) currentIndex = 0;
+                renderCard();
+            } else {
+                nextCard();
+            }
+        }
+
+        // ============================================================
+        // 6. QUIZ MODE
+        // ============================================================
+        function switchMode(mode) {
+            currentMode = mode;
+            const flashSec = document.getElementById("flashcard-section");
+            const quizSec = document.getElementById("quiz-section");
+            const btnF = document.getElementById("mode-flashcard-btn");
+            const btnQ = document.getElementById("mode-quiz-btn");
+
+            if (mode === "flashcard") {
+                flashSec.classList.remove("hidden");
+                quizSec.classList.add("hidden");
+                btnF.className = "px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-white text-indigo-600 shadow-sm";
+                btnQ.className = "px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800";
+                renderCard();
+            } else {
+                flashSec.classList.add("hidden");
+                quizSec.classList.remove("hidden");
+                quizSec.classList.add("flex");
+                btnQ.className = "px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-white text-indigo-600 shadow-sm";
+                btnF.className = "px-3 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800";
+                nextQuizQuestion();
+            }
+        }
+
+        function nextQuizQuestion() {
+            const pool = deck.length >= 4 ? deck : allData;
+            quizAnswered = false;
+            document.getElementById("quiz-feedback").textContent = "";
+            document.getElementById("quiz-next-btn").classList.add("hidden");
+
+            const correct = pool[Math.floor(Math.random() * pool.length)];
+            quizCurrentCard = correct;
+
+            // Pick 3 unique distractors
+            const options = [correct];
+            while (options.length < 4) {
+                const candidate = allData[Math.floor(Math.random() * allData.length)];
+                if (!options.some(o => o.id === candidate.id) && candidate.th !== correct.th) {
+                    options.push(candidate);
+                }
+            }
+            // Shuffle options
+            options.sort(() => Math.random() - 0.5);
+
+            document.getElementById("quiz-cat").textContent = correct.category;
+            document.getElementById("quiz-pos").textContent = correct.pos;
+            document.getElementById("quiz-question").textContent = correct.en;
+
+            const container = document.getElementById("quiz-options");
+            container.innerHTML = "";
+            options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-left px-4 py-3.5 rounded-2xl bg-white/90 hover:bg-indigo-50 border-2 border-slate-200/80 hover:border-indigo-300 text-slate-700 font-bold text-sm transition-all shadow-sm";
+                btn.textContent = opt.th;
+                btn.onclick = () => handleQuizAnswer(btn, opt.id === correct.id, correct.th);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(clickedBtn, isCorrect, correctThai) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            quizTotal++;
+
+            const allBtns = document.querySelectorAll("#quiz-options button");
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === correctThai) {
+                    btn.className = "w-full text-left px-4 py-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-700 font-bold text-sm shadow-sm";
+                }
+            });
+
+            const feedback = document.getElementById("quiz-feedback");
+            if (isCorrect) {
+                quizScore++;
+                feedback.textContent = "ถูกต้องครับ! เก่งมาก 🎉";
+                feedback.className = "text-sm font-bold text-emerald-600";
+                masteredSet.add(quizCurrentCard.id);
+                saveMastered();
+                updateProgress();
+            } else {
+                clickedBtn.className = "w-full text-left px-4 py-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-700 font-bold text-sm shadow-sm";
+                feedback.textContent = `ยังไม่ถูกนะ คำตอบคือ "${correctThai}"`;
+                feedback.className = "text-sm font-bold text-rose-600";
+            }
+
+            document.getElementById("quiz-score").textContent = quizScore;
+            document.getElementById("quiz-total").textContent = quizTotal;
+            document.getElementById("quiz-next-btn").classList.remove("hidden");
+        }
+
+        // ============================================================
+        // 7. SEARCH DRAWER & RESET MODAL
+        // ============================================================
+        function openDrawer() {
+            document.getElementById("drawer-overlay").classList.remove("hidden");
+            document.getElementById("list-drawer").classList.remove("translate-x-full");
+            renderDrawerList();
+        }
+
+        function closeDrawer() {
+            document.getElementById("drawer-overlay").classList.add("hidden");
+            document.getElementById("list-drawer").classList.add("translate-x-full");
+        }
+
+        function renderDrawerList() {
+            const q = document.getElementById("search-input").value.trim().toLowerCase();
+            const listEl = document.getElementById("drawer-list");
+            const filtered = allData.filter(d =>
+                d.en.toLowerCase().includes(q) ||
+                d.th.toLowerCase().includes(q) ||
+                d.category.toLowerCase().includes(q)
+            );
+
+            document.getElementById("drawer-subtitle").textContent = `พบ ${filtered.length} รายการ`;
+            listEl.innerHTML = "";
+
+            filtered.forEach(item => {
+                const isDone = masteredSet.has(item.id);
+                const row = document.createElement("button");
+                row.className = "w-full text-left p-3 rounded-2xl hover:bg-indigo-50/80 transition-colors flex items-center justify-between gap-2 border border-transparent hover:border-indigo-100";
+                row.onclick = () => jumpToCard(item);
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-sm text-slate-800 truncate">${item.en}</span>
+                            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">${item.pos}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 truncate mt-0.5">${item.th}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${item.category === 'Expressions' ? 'bg-purple-50 text-purple-600' : 'bg-pink-50 text-pink-600'}">${item.category === 'Expressions' ? 'EXP' : 'IDM'}</span>
+                        ${isDone ? '<span class="text-emerald-500 text-sm">✅</span>' : ''}
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        function jumpToCard(item) {
+            closeDrawer();
+            switchMode("flashcard");
+            setCategory("All");
+            const idx = deck.findIndex(d => d.id === item.id);
+            if (idx !== -1) {
+                currentIndex = idx;
+                renderCard();
+            }
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById("reset-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById("reset-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function confirmReset() {
+            masteredSet.clear();
+            saveMastered();
+            updateProgress();
+            buildDeck();
+            closeResetModal();
+            showToast("รีเซ็ตความคืบหน้าทั้งหมดแล้ว");
+        }
+
+        // ============================================================
+        // 8. KEYBOARD SHORTCUTS & INIT
+        // ============================================================
+        document.addEventListener("keydown", (e) => {
+            if (document.activeElement.tagName === "INPUT") return;
+            if (currentMode !== "flashcard") return;
+
+            if (e.code === "Space") {
+                e.preventDefault();
+                flipCard();
+            } else if (e.code === "ArrowRight") {
+                nextCard();
+            } else if (e.code === "ArrowLeft") {
+                prevCard();
+            } else if (e.key.toLowerCase() === "m") {
+                if (deck.length) markStatus(!masteredSet.has(deck[currentIndex].id));
+            }
+        });
+
+        window.onload = function () {
+            updateProgress();
+            buildDeck();
+        };
+    </script>
+</body>
+</html>
